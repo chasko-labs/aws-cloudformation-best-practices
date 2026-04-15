@@ -4,7 +4,6 @@
 
 ![iac](https://img.shields.io/badge/iac-cloudformation-orange?style=flat-square)
 ![scope](https://img.shields.io/badge/scope-authoring_rules-informational?style=flat-square)
-![license](https://img.shields.io/badge/license-mit-blue?style=flat-square)
 
 a running collection of cfn authoring rules you only learn by shipping. `cfn-lint` passes, `aws cloudformation validate-template` passes, `bash -n` passes — the failure surfaces the first time cfn submits the create call to the underlying service api, which means the whole stack rolls back and you have to `delete-stack` + wait for `DELETE_COMPLETE` before you can redeploy.
 
@@ -161,9 +160,3 @@ cfn-lint is still the right first pass — it catches schema errors, missing `!R
 these rules came out of a real sprint in 2026-04 that shipped seven cloudformation stacks to a solo-operator aws account. every rule cost a deploy round trip and a `delete-stack` wait — not the end of the world on a small stack, very painful on anything nested or iam-heavy.
 
 pre-deploy validation catches what the cfn schema knows about. the service apis validate a much larger surface area than cfn's own schema, and they do it only at create time. the gap between those two surfaces is where these rules live.
-
-contributions welcome — open an issue or pr with the error message, the fix, and a minimal reproducer. rules added here should be real (caught during an actual deploy, not hypothetical) and specific (the error message and the fix, not "be careful with iam").
-
-## license
-
-mit — see [LICENSE](LICENSE).
