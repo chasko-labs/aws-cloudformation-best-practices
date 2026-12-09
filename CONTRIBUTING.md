@@ -54,7 +54,7 @@ then push. the next person or agent starts from that report
 
 ## commands for this repo
 
-- documented in the README, run it when the task needs it: `aws ssm put-parameter --name /ci/example --value "$val" --type SecureString --overwrite` (README.md:136)
+- deploy step in the README, run it only when the task says deploy: `aws ssm put-parameter --name /ci/example --value "$val" --type SecureString --overwrite` (README.md:136)
 - documented in the README, run it when the task needs it: `aws ssm add-tags-to-resource --resource-type Parameter --resource-id /ci/example --tags Key=project,Value=ci Key=env,Value=prod` (README.md:137)
 - the README and other docs in this repo may name more commands than this list. read the section that matches the task before running one
 - where this repo's README, AGENTS.md or other docs set a stricter rule (a human approval before merge, a release step, a protected file), that rule wins over this file
