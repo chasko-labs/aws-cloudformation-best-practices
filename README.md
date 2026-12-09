@@ -1,5 +1,7 @@
 # aws cloudformation best practices
 
+Contributor rules and the command list: [CONTRIBUTING.md](CONTRIBUTING.md).
+
 > authoring rules the pre-deploy validators do not catch, distilled from the field
 
 ![iac](https://img.shields.io/badge/iac-cloudformation-orange?style=flat-square)
@@ -50,7 +52,7 @@ BastionSecurityGroup:
 
 ## rule 2 — sso permission set inline policies must parameterize the workload region
 
-iam identity center (sso) permission sets deploy into the region that hosts the sso *instance*. that is almost never the region where the workloads you are granting access to actually live.
+iam identity center (sso) permission sets deploy into the region that hosts the sso _instance_. that is almost never the region where the workloads you are granting access to actually live.
 
 if the inline policy uses `${AWS::Region}` as the region in any resource arn or in a `kms:ViaService` condition, it resolves to the stack's own region — the sso-instance region — not the region of the resources you intended to grant access to. users sign in, try to read or write the target resource, and get `AccessDeniedException`. the permission set looks correct in the console; the arns just point at the wrong region.
 
@@ -153,7 +155,7 @@ grep -Pzon '(?s)AWS::SSO::PermissionSet.*?InlinePolicy.*?\$\{AWS::Region\}' cfn/
 grep -Pn 'ssm put-parameter.*(--overwrite.*--tags|--tags.*--overwrite)' scripts/**/*.sh
 ```
 
-cfn-lint is still the right first pass — it catches schema errors, missing `!Ref` targets, and a lot else. these rules are the things it *does not* catch, not a replacement for running it.
+cfn-lint is still the right first pass — it catches schema errors, missing `!Ref` targets, and a lot else. these rules are the things it _does not_ catch, not a replacement for running it.
 
 ## why this repo exists
 
